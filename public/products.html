@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Catalogue — TextileCo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#05060a;--surface:#0d0f18;--surface2:#141728;
+  --border:rgba(255,255,255,0.07);--gold:#d4a843;--gold2:#f0c96a;
+  --goldglow:rgba(212,168,67,0.12);--text:#f0ede6;--muted:#7a7d8a;
+  --ff-h:'Syne',sans-serif;--ff-b:'Inter',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--ff-b);font-weight:300;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.4}
+ 
+nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem 5rem;background:rgba(5,6,10,0.85);
+  backdrop-filter:blur(20px);border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:100;
+}
+.logo{font-family:var(--ff-h);font-size:1.5rem;font-weight:800;color:var(--text);text-decoration:none}
+.logo span{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:1.5rem}
+.nav-back{font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s}
+.nav-back:hover{color:var(--gold)}
+.nav-btn{background:var(--gold);color:#05060a;padding:0.5rem 1.4rem;font-family:var(--ff-b);font-size:0.75rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);transition:background 0.2s}
+.nav-btn:hover{background:var(--gold2)}
+ 
+.page-top{
+  background:var(--surface);border-bottom:1px solid var(--border);
+  padding:4rem 5rem 3rem;position:relative;z-index:1;overflow:hidden;
+}
+.page-top::before{
+  content:'CATALOGUE';
+  position:absolute;right:-1rem;top:50%;transform:translateY(-50%);
+  font-family:var(--ff-h);font-size:8rem;font-weight:800;
+  color:rgba(212,168,67,0.04);letter-spacing:-0.05em;pointer-events:none;white-space:nowrap;
+}
+.pt-tag{font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem}
+.pt-tag::before{content:'';width:24px;height:1px;background:var(--gold)}
+.pt-title{font-family:var(--ff-h);font-size:clamp(2rem,4vw,3.5rem);font-weight:800;letter-spacing:-0.03em}
+.pt-sub{color:var(--muted);font-size:0.88rem;margin-top:0.5rem}
+ 
+.toolbar{
+  background:var(--bg);border-bottom:1px solid var(--border);
+  padding:1.25rem 5rem;
+  display:flex;gap:1rem;align-items:center;flex-wrap:wrap;
+  position:sticky;top:65px;z-index:90;
+}
+.search{
+  flex:1;min-width:200px;
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--text);padding:0.6rem 1rem;
+  font-family:var(--ff-b);font-size:0.85rem;outline:none;
+  transition:border-color 0.2s;
+}
+.search:focus{border-color:var(--gold)}
+.search::placeholder{color:var(--muted)}
+.fbtn{
+  background:transparent;border:1px solid var(--border);
+  color:var(--muted);padding:0.6rem 1.1rem;
+  font-family:var(--ff-b);font-size:0.72rem;letter-spacing:0.1em;
+  text-transform:uppercase;cursor:pointer;transition:all 0.2s;
+}
+.fbtn:hover{border-color:var(--gold);color:var(--gold)}
+.fbtn.active{background:var(--gold);color:#05060a;border-color:var(--gold)}
+#rcount{margin-left:auto;font-size:0.72rem;color:var(--muted);letter-spacing:0.05em}
+ 
+.cat-wrap{position:relative;z-index:1;padding:3rem 5rem;display:flex;flex-direction:column;gap:3rem}
+#prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:var(--border)}
+.pc{
+  background:var(--surface);padding:2rem;
+  display:flex;flex-direction:column;gap:1rem;
+  transition:background 0.3s;position:relative;overflow:hidden;
+  animation:fadeUp 0.4s ease both;
+}
+.pc::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform 0.4s ease}
+.pc:hover{background:var(--surface2)}
+.pc:hover::before{transform:scaleX(1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.pc-icon{width:52px;height:52px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+.pc-icon svg{width:24px;height:24px;stroke:var(--gold);fill:none;stroke-width:1.5}
+.pc-cat{font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold)}
+.pc-name{font-family:var(--ff-h);font-size:1.05rem;font-weight:700;line-height:1.2}
+.pc-sku{font-size:0.65rem;color:rgba(122,125,138,0.4)}
+.pc-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:auto;padding-top:1.25rem;border-top:1px solid var(--border)}
+.pc-price{font-family:var(--ff-h);font-size:1.5rem;font-weight:800;color:var(--gold)}
+.pc-right{text-align:right}
+.pc-units{font-size:0.7rem;color:var(--muted)}
+.badge{display:inline-block;margin-top:0.3rem;padding:0.15rem 0.5rem;font-size:0.6rem;letter-spacing:0.08em;text-transform:uppercase}
+.badge-hi{background:rgba(34,197,94,0.1);color:#22c55e}
+.badge-md{background:rgba(234,179,8,0.1);color:#eab308}
+.badge-lo{background:rgba(239,68,68,0.1);color:#ef4444}
+ 
+#empty{display:none;text-align:center;padding:5rem;color:var(--muted)}
+#empty h3{font-family:var(--ff-h);font-size:2rem;font-weight:800;margin-bottom:0.5rem}
+ 
+footer{background:var(--surface);border-top:1px solid var(--border);padding:2rem 5rem;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.foot-logo{font-family:var(--ff-h);font-size:1.2rem;font-weight:800}
+.foot-logo span{color:var(--gold)}
+footer p{font-size:0.72rem;color:var(--muted)}
+ 
+#status{position:fixed;bottom:1.5rem;right:1.5rem;z-index:300;display:flex;align-items:center;gap:0.6rem;background:var(--surface);border:1px solid var(--border);padding:0.5rem 1rem;font-size:0.7rem;letter-spacing:0.1em;color:var(--muted)}
+.dot{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+ 
+@media(max-width:768px){nav,page-top,.toolbar,.cat-wrap,footer{padding-left:1.5rem;padding-right:1.5rem}nav{top:0}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="/">Textile<span>Co</span></a>
+  <div class="nav-right">
+    <a class="nav-back" href="/">← Home</a>
+    <a class="nav-btn" href="login.html">Login</a>
+  </div>
+</nav>
+ 
+<div class="page-top">
+  <div class="pt-tag">Full Collection</div>
+  <h1 class="pt-title">Product Catalogue</h1>
+  <p class="pt-sub" id="pt-sub">Loading products…</p>
+</div>
+ 
+<div class="toolbar">
+  <input class="search" id="search" placeholder="Search products…"/>
+  <button class="fbtn active" data-cat="">All</button>
+  <div id="cat-btns" style="display:contents"></div>
+  <span id="rcount"></span>
+</div>
+ 
+<div class="cat-wrap">
+  <div id="prod-grid">
+    <div id="empty"><h3>No products found</h3><p>Try a different filter or search.</p></div>
+  </div>
+</div>
+ 
+<footer>
+  <div class="foot-logo">Textile<span>Co</span></div>
+  <p>© 2026 TextileCo. All rights reserved.</p>
+  <p>Cloud Platform v2.0</p>
+</footer>
+<div id="status"><div class="dot"></div>API ONLINE</div>
+ 
+<script>
+const icons=[
+  `<svg viewBox="0 0 24 24" stroke-width="1.5" fill="none"><path d="M20 7l-2-3H6L4 7l4 2v10h8V9l4-2z"/></svg>`,
+  `<svg viewBox="0 0 24 24" stroke-width="1.5" fill="none"><path d="M6 3h12l2 8-4 10H8L4 11l2-8z"/><path d="M12 3v8"/></svg>`,
+  `<svg viewBox="0 0 24 24" stroke-width="1.5" fill="none"><path d="M3 7l4-4 5 3 5-3 4 4v13H3V7z"/><path d="M12 6v15"/></svg>`,
+  `<svg viewBox="0 0 24 24" stroke-width="1.5" fill="none"><path d="M12 2l3 6h3l-4 5 2 9H8l2-9-4-5h3l3-6z"/></svg>`,
+  `<svg viewBox="0 0 24 24" stroke-width="1.5" fill="none"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>`,
+  `<svg viewBox="0 0 24 24" stroke-width="1.5" fill="none"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>`,
+];
+let all=[],activeCat=new URLSearchParams(location.search).get('cat')||'';
+ 
+async function init(){
+  const[pd,cd]=await Promise.all([fetch('/api/products'),fetch('/api/categories')]);
+  const pdata=await pd.json(),cdata=await cd.json();
+  all=pdata.products;
+  document.getElementById('pt-sub').textContent=`${all.length} products across ${cdata.categories.length} categories`;
+  const cb=document.getElementById('cat-btns');
+  cdata.categories.forEach(cat=>{
+    const b=document.createElement('button');
+    b.className='fbtn'+(cat===activeCat?' active':'');
+    b.dataset.cat=cat;b.textContent=cat;cb.appendChild(b);
+  });
+  if(activeCat)document.querySelector('[data-cat=""]').classList.remove('active');
+  render();
+}
+ 
+function render(){
+  const q=document.getElementById('search').value.toLowerCase();
+  let list=all;
+  if(activeCat)list=list.filter(p=>p.category===activeCat);
+  if(q)list=list.filter(p=>p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q));
+  document.getElementById('rcount').textContent=list.length+' item'+(list.length!==1?'s':'');
+  const grid=document.getElementById('prod-grid');
+  grid.querySelectorAll('.pc').forEach(c=>c.remove());
+  document.getElementById('empty').style.display=list.length?'none':'block';
+  list.forEach((p,i)=>{
+    const badge=p.stock>1000?'<span class="badge badge-hi">In Stock</span>':p.stock>400?'<span class="badge badge-md">Limited</span>':'<span class="badge badge-lo">Low Stock</span>';
+    const c=document.createElement('div');
+    c.className='pc';c.style.animationDelay=(i*0.03)+'s';
+    c.innerHTML=`<div class="pc-icon">${icons[i%icons.length]}</div>
+      <div class="pc-cat">${p.category}</div>
+      <div class="pc-name">${p.name}</div>
+      <div class="pc-sku">SKU: TXC-${String(p.id).padStart(4,'0')}</div>
+      <div class="pc-foot">
+        <div class="pc-price">$${p.price.toFixed(2)}</div>
+        <div class="pc-right"><div class="pc-units">${p.stock.toLocaleString()} units</div>${badge}</div>
+      </div>`;
+    grid.insertBefore(c,document.getElementById('empty'));
+  });
+}
+ 
+document.getElementById('search').addEventListener('input',render);
+document.addEventListener('click',e=>{
+  if(e.target.matches('.fbtn')){
+    document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));
+    e.target.classList.add('active');
+    activeCat=e.target.dataset.cat;render();
+  }
+});
+init().catch(()=>{document.getElementById('pt-sub').textContent='Could not load products.'});
+</script>
+</body>
+</html>
